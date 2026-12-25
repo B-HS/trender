@@ -14,22 +14,6 @@ export const useMe = () =>
         },
     })
 
-export const useLogin = () => {
-    const queryClient = useQueryClient()
-    return useMutation({
-        mutationFn: async (username: string) => {
-            const res = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({ username }),
-            })
-            if (!res.ok) throw new Error('login failed')
-            return res.json()
-        },
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: QUERY_KEY.AUTH.ME }),
-    })
-}
-
 export const useLogout = () => {
     const queryClient = useQueryClient()
     return useMutation({

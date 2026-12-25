@@ -4,7 +4,7 @@ import { reportWorkflow } from '@workflows/report'
 
 const isAuthorized = (request: Request) => {
     const secret = process.env.CRON_SECRET
-    if (!secret) return true
+    if (!secret) return false
     return request.headers.get('authorization') === `Bearer ${secret}`
 }
 

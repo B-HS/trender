@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 const Page = async () => {
     const user = await getCurrentUser()
-    if (!user) return <p className='text-muted-foreground py-16 text-center'>로그인 후 북마크를 확인할 수 있습니다.</p>
+    if (!user) return <p className='text-muted-foreground py-16 text-center'>로그인을 새로 준비하고 있습니다. 저장한 북마크는 지워지지 않습니다.</p>
 
     const articles = await listFavoriteArticles(user.id)
 
